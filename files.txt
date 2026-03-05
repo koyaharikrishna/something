@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'MESSAGE', description: 'Enter two numbers separated by space')
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/koyaharikrishna/something.git']])
+            }
+        }
+
+        stage('Run Python Code') {
+            steps {
+                sh "python3 something.py ${params.MESSAGE}"
+            }
+        }
+
+        stage('Hello from Jenkins') {
+            steps {
+                sh 'echo Hello from Jenkins'
+            }
+        }
+
+    }
+}
