@@ -1,11 +1,6 @@
-# Program to add two numbers
+import sys
 
-# take input from user
-num1 = float(input("Enter first number: "))
-num2 = float(input("Enter second number: "))
+num1 = float(sys.argv[1])
+num2 = float(sys.argv[2])
 
-# add the numbers
-sum = num1 + num2
-
-# display the result
-print("The sum is:", sum)
+print("Sum:", num1 + num2)
